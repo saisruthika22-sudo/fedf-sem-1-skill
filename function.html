@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Theme Toggle</title>
+<style>
+  body.light {
+    background-color: white;
+    color: black;
+  }
+  body.dark {
+    background-color: #222;
+    color: white;
+  }
+  button {
+    margin: 20px;
+    padding: 10px 20px;
+  }
+</style>
+</head>
+<body>
+  <button id="themeToggle">Toggle Theme</button>
+
+  <script>
+    // Function to apply a theme to the body
+    function applyTheme(theme) {
+      document.body.classList.remove('light', 'dark');
+      document.body.classList.add(theme);
+    }
+
+    // Retrieve stored theme or set default
+    let storedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(storedTheme);
+
+    const toggleBtn = document.getElementById('themeToggle');
+
+    toggleBtn.addEventListener('click', () => {
+      let currentTheme = document.body.classList.contains('light') ? 'light' : 'dark';
+      let newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      applyTheme(newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  </script>
+</body>
+</html>
